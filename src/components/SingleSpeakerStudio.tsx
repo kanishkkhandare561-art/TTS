@@ -18,6 +18,7 @@ import {
 } from '../types';
 import { VoiceSelector } from './VoiceSelector';
 import { VocalBurstHelper } from './VocalBurstHelper';
+import { apiFetch } from '../lib/api';
 
 interface SingleSpeakerStudioProps {
   onAudioGenerated: (item: GeneratedAudioItem) => void;
@@ -71,7 +72,7 @@ export const SingleSpeakerStudio: React.FC<SingleSpeakerStudioProps> = ({
     setIsGenerating(true);
 
     try {
-      const response = await fetch('/api/tts/generate', {
+      const response = await apiFetch('/api/tts/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -115,7 +116,7 @@ export const SingleSpeakerStudio: React.FC<SingleSpeakerStudioProps> = ({
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/tts/generate', {
+      const response = await apiFetch('/api/tts/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -145,7 +146,7 @@ export const SingleSpeakerStudio: React.FC<SingleSpeakerStudioProps> = ({
     setIsPolishing(true);
     setErrorMessage(null);
     try {
-      const response = await fetch('/api/script/assist', {
+      const response = await apiFetch('/api/script/assist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -176,7 +177,7 @@ export const SingleSpeakerStudio: React.FC<SingleSpeakerStudioProps> = ({
       ];
       const randomTopic = ideas[Math.floor(Math.random() * ideas.length)];
 
-      const response = await fetch('/api/script/assist', {
+      const response = await apiFetch('/api/script/assist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

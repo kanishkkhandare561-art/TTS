@@ -19,6 +19,7 @@ import {
   GeneratedAudioItem,
 } from '../types';
 import { VocalBurstHelper } from './VocalBurstHelper';
+import { apiFetch } from '../lib/api';
 
 interface DialogueStudioProps {
   onAudioGenerated: (item: GeneratedAudioItem) => void;
@@ -165,7 +166,7 @@ export const DialogueStudio: React.FC<DialogueStudioProps> = ({ onAudioGenerated
     setIsGenerating(true);
 
     try {
-      const response = await fetch('/api/tts/dialogue', {
+      const response = await apiFetch('/api/tts/dialogue', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -208,7 +209,7 @@ export const DialogueStudio: React.FC<DialogueStudioProps> = ({ onAudioGenerated
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/script/assist', {
+      const response = await apiFetch('/api/script/assist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

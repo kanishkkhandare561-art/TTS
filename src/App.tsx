@@ -15,6 +15,7 @@ import { SingleSpeakerStudio } from './components/SingleSpeakerStudio';
 import { DialogueStudio } from './components/DialogueStudio';
 import { AudioPlayer } from './components/AudioPlayer';
 import { GenerationHistory } from './components/GenerationHistory';
+import { ApiKeyButton } from './components/ApiKeyButton';
 
 const LOCAL_STORAGE_KEY = 'auratts_history_v1';
 
@@ -93,6 +94,8 @@ export default function App() {
             </div>
           </div>
 
+          <div className="flex items-center gap-3">
+          <ApiKeyButton />
           {/* Navigation Mode Switcher */}
           <div className="flex items-center rounded-xl border border-slate-800 bg-slate-900/80 p-1 shadow-inner">
             <button
@@ -130,6 +133,7 @@ export default function App() {
               <Clock className="h-3.5 w-3.5" />
               <span>Library ({history.length})</span>
             </button>
+          </div>
           </div>
         </div>
       </header>
