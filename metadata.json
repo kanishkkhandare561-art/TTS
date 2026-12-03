@@ -1,0 +1,8 @@
+{
+  "name": "AuraTTS - AI Voice & Speech Studio",
+  "description": "Next-generation text-to-speech studio powered by Gemini 3.8 TTS. Create lifelike single-speaker narrations and dual-speaker screenplay dialogues with emotional nuances and vocal bursts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
